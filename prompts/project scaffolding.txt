@@ -1,0 +1,36 @@
+Generate a RESTful API in ASP.NET Core 8 for a task management system.
+
+## Domain
+- `Task`: Id (Guid), Title (string, required, max 200), Description (string, max 2000),
+  Status (enum: Pending/InProgress/Done/Cancelled), DueDate (DateTimeOffset), 
+  CreatedAt, UpdatedAt, UserId (FK)
+- `User`: Id (Guid), Name, Email — basic model, already exists (scaffold only if needed)
+
+## Requirements
+- Full CRUD for Tasks, scoped to the authenticated user (a user can only see/edit their own tasks)
+- Filter tasks by Status and DueDate range (query params)
+- Pagination on list endpoint (page + pageSize)
+- JWT Bearer authentication — protect all task endpoints
+- Soft delete (IsDeleted flag, never hard-delete)
+
+## Technical standards
+- Clean Architecture: separate projects for Api, Application, Domain, Infrastructure
+- CQRS with MediatR (commands and queries)
+- EF Core with SQL Server; use Migrations
+- FluentValidation for all commands/queries
+- Repository pattern with ITaskRepository
+- Map domain → response DTOs with Mapster (never expose EF entities directly)
+- Global exception handler middleware returning RFC 7807 ProblemDetails
+- Serilog for structured logging (log every command/query via a pipeline behavior)
+- OpenAPI/Swagger with JWT auth configured
+- xUnit + Moq for unit tests on handlers (at least CreateTask and GetTasks)
+
+## Conventions
+- Async/await throughout; CancellationToken on every public method
+- Result<T> pattern (no throwing from application layer)
+- XML doc comments on all public interfaces and controllers
+- Nullable reference types enabled
+- Follow RESTful naming: GET /api/tasks, POST /api/tasks, PUT /api/tasks/{id}, DELETE /api/tasks/{id}
+
+Generate the full solution structure with all projects, key files, and wiring (DI registration,
+middleware pipeline, appsettings.json skeleton). Add a README with setup instructions.

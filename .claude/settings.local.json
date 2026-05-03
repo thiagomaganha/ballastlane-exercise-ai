@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem *)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\repos\\\\ballastlane-exercise-ai\" -Force | Select-Object Name, @{Name=\"Type\";Expression={if\\($_.PSIsContainer\\){\"DIR\"}else{\"FILE\"}}} | Format-Table -AutoSize)",
+      "PowerShell(Get-ChildItem *)",
+      "Bash(dotnet new *)",
+      "Bash(dotnet sln *)",
+      "Bash(rm -f src/TaskManagement.Domain/Class1.cs)",
+      "Bash(rm -f src/TaskManagement.Application/Class1.cs)",
+      "Bash(rm -f src/TaskManagement.Infrastructure/Class1.cs)",
+      "Bash(rm -f src/TaskManagement.API/WeatherForecast.cs)",
+      "Bash(rm -f src/TaskManagement.API/Controllers/WeatherForecastController.cs)"
+    ]
+  }
+}
